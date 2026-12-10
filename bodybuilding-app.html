@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامج كمال الأجسام – 24 أسبوعاً</title>
+<meta name="claude:search" content="تطبيق برنامج تمارين كمال أجسام لمدة 24 أسبوعاً بثلاثة أيام أسبوعياً، من المبتدئ إلى المتقدم. يعرض تاريخ كل جلسة وكل تمرين برسم لوضعيته ومجموعاته وراحته، مع تتبع الإنجاز. يشبه دفتر تمارين الجيم.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#10202b;--mut:#5b6b76;--acc:#0e7c66;--tag:#8a5a00;--ln:#d5dde2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a21;--card:#15262f;--ink:#e6eef2;--mut:#90a3ae;--acc:#35c4a0;--tag:#e6b450;--ln:#243844}}
+:root[data-theme="dark"]{--bg:#0d1a21;--card:#15262f;--ink:#e6eef2;--mut:#90a3ae;--acc:#35c4a0;--tag:#e6b450;--ln:#243844}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;max-width:640px;margin-inline:auto;padding:16px 14px 40px}
+h1{font-size:1.5rem;margin:6px 0 2px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 14px;font-size:.92rem}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.chip small{display:block;font-weight:400;font-size:.72rem;opacity:.8}
+.info{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:2px 0 12px;font-size:.92rem}
+.info b{color:var(--acc)}.dl{color:var(--tag);font-weight:700}
+.bar{height:6px;background:var(--ln);border-radius:4px;margin:6px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.c{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px}
+.c.on{opacity:.55}
+.f{display:flex;gap:2px;direction:ltr}
+.f svg{width:76px;height:76px;background:var(--bg);border-radius:10px}
+polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.l{stroke:var(--acc);stroke-width:3.2}.b{stroke:var(--ink);stroke-width:5}.f2{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 3}
+.g{stroke:var(--mut);stroke-width:1}.h{fill:var(--card)}
+.t b{display:block;font-size:1.02rem}
+.s{font-weight:800;color:var(--acc)}.m{color:var(--mut);font-size:.85rem;margin-inline-start:10px}
+.t p{margin:2px 0 0;font-size:.82rem;color:var(--mut);line-height:1.5}
+.ck{width:42px;height:42px;border-radius:50%;border:2px solid var(--ln);background:none;color:var(--bg);font-size:1.2rem;cursor:pointer}
+.on .ck{background:var(--acc);border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nt{font-size:.8rem;color:var(--mut);margin-top:18px}
+@media(max-width:420px){.f svg{width:62px;height:62px}.c{gap:8px}}
+</style>
+</head>
+<body>
+<h1>برنامج كمال الأجسام</h1>
+<p class="sub">24 أسبوعاً · السبت والاثنين والأربعاء · من 12 ديسمبر 2026</p>
+<div class="row" id="wk" role="tablist"></div>
+<div class="info" id="info"></div>
+<div class="row" id="dy"></div>
+<div class="bar"><i id="pb"></i></div>
+<ul id="ls"></ul>
+<p class="nt">الرسومات توضيحية للوضعية (بداية الحركة ثم نهايتها) وليست صوراً فوتوغرافية. أي ألم حاد في مفصل يعني التوقف فوراً.</p>
+<script>
+var E={lpress:["ضغط الأرجل","lp"],cpm:["ضغط صدر بالجهاز","bp"],scr:["سحب كابل جالس","cr"],msp:["ضغط كتف بالجهاز","ohp"],pl:["بلانك","pl"],gsq:["قرفصاء الكأس","sq"],lpd:["سحب أمامي بالكابل","pd"],idp:["ضغط دمبل مائل","ip"],rdl:["رفع ميت روماني","hd"],tpd:["دفع ترايسبس بالكابل","tr"],dcu:["ثني باي سبس دمبل","cu"],lex:["فرد الأرجل بالجهاز","le"],lcu:["ثني الأرجل بالجهاز","lc"],dbp:["ضغط دمبل مسطح","bp"],odr:["سحب دمبل بذراع واحدة","rw"],lr:["رفع جانبي دمبل","lr"],db:["ديد باغ","pl"],wk:["مشي سريع",0],bb:["ضغط بنش بالبار","bp"],brw:["سحب بار منحنٍ","rw"],sdp:["ضغط كتف دمبل جالس","ohp"],ezc:["ثني باي سبس بار EZ","cu"],sqb:["قرفصاء بالبار","sq"],calf:["سمانة واقفاً","cf"],fpl:["سحب الوجه بالكابل","fp"],hcu:["ثني مطرقة","cu"],oex:["تمديد ترايسبس فوق الرأس","oe"],lung:["طعنات ماشية","lg"],cfl:["فتح / تقاطع كابل","cb"],dl:["الرفعة الميتة","hd"],pu:["عقلة أو سحب أمامي","pd"],bcu:["ثني باي سبس بالبار","cu"],icu:["ثني دمبل مائل","cu"],scalf:["سمانة جالساً","cf"],hkr:["رفع الركبتين معلقاً","hk"],ohp:["ضغط كتف بالبار واقفاً","ohp"],dips:["متوازي","dp"],skc:["سكل كراشر","tr"],wpu:["عقلة بوزن إضافي","pd"],tbr:["سحب T-Bar","rw"],sap:["سحب مستقيم الذراعين","fp"],rdf:["فتح عكسي للكتف الخلفي","lr"],prc:["ثني باي سبس بريتشر","cu"],fsq:["قرفصاء أمامية","sq"],abw:["عجلة البطن","hk"]};
+var C={sq:"ظهر مستقيم، انزل حتى توازي الفخذين، الركبتان باتجاه الأصابع.",lp:"الظهر ملاصق للمسند، انزل حتى 90° ولا تقفل الركبتين.",bp:"لوحا الكتف مضمومان، المرفقان بزاوية 45°، انزل لأسفل الصدر ثم ادفع.",ip:"المقعد 30°، النزول 3 ثوانٍ، المرفقان بزاوية 45°.",ohp:"شدّ البطن ولا تقوّس الظهر، ادفع بمسار مستقيم.",rw:"جذع 45° وظهر محايد، اسحب المرفق نحو الورك أو السرة.",pd:"الصدر مرفوع، اسحب المرفقين للأسفل بدون تأرجح.",cr:"ظهر مستقيم، اسحب لأسفل الصدر ثم وقفة ثانية.",cu:"المرفقان ثابتان بجانب الجسم، بدون تأرجح، النزول 3 ثوانٍ.",lr:"مرفقان مثنيان قليلاً، ارفع حتى مستوى الكتف فقط.",tr:"المرفقان ملاصقان للجسم، حرّك الساعد فقط.",oe:"المرفقان قريبان من الرأس، مدّ كامل للأعلى.",hd:"ظهر محايد، ادفع الحوض للخلف، البار ملاصق للساقين.",lg:"خطوة طويلة، الركبة الأمامية فوق الكاحل، جذع مستقيم.",le:"نزول بطيء ووقفة قصيرة في الأعلى.",lc:"اسحب الكعبين للمؤخرة وعُد ببطء 3 ثوانٍ.",cf:"مدّ كامل في الأسفل ووقفة ثانية في الأعلى.",pl:"جسم مستقيم، شدّ البطن والمؤخرة، تنفّس بانتظام.",hk:"بدون تأرجح، اطوِ الحوض للأعلى.",dp:"ميل بسيط للأمام، انزل حتى 90° للمرفق.",cb:"مرفقان مثنيان قليلاً، ضمّ الذراعين أمام الصدر.",fp:"اسحب نحو مستوى العينين مع فتح المرفقين."};
+var Q={sq:["50,14|50,22 50,52;50,52 52,74 50,94;50,26 58,32;b42,22 58,22","56,30|52,38 40,64;40,64 64,66 54,94;52,40 60,44;b46,36 60,36"],
+lp:["14,56|20,60 42,72;42,72 62,52 84,34;b82,26 92,44","14,56|20,60 42,72;42,72 52,46 70,36;b66,28 78,44"],
+bp:["10,58|16,60 62,60;62,60 74,76 74,94;30,60 30,34;b22,34 38,34;f4,64 70,64","10,58|16,60 62,60;62,60 74,76 74,94;30,60 30,50;b22,50 38,50;f4,64 70,64"],
+ip:["22,44|26,50 54,72;54,72 68,80 68,94;30,50 36,26;b28,26 44,26;f20,60 58,78","22,44|26,50 54,72;54,72 68,80 68,94;30,50 36,42;b28,42 44,42;f20,60 58,78"],
+ohp:["50,14|50,22 50,56;50,56 50,94;50,26 58,32 58,20;b50,20 66,20","50,14|50,22 50,56;50,56 50,94;50,26 54,10 54,2;b46,2 62,2"],
+rw:["70,36|62,42 30,56;30,56 38,76 32,94;62,42 64,64;b58,64 70,64","70,36|62,42 30,56;30,56 38,76 32,94;62,42 52,50 62,56;b58,56 70,56"],
+pd:["50,34|50,42 50,76;50,76 68,76 68,94;50,46 42,6;b32,6 60,6","50,34|50,42 50,76;50,76 68,76 68,94;50,46 36,58 40,40;b30,40 52,40"],
+cr:["40,24|40,32 40,66;40,66 66,64 74,80;40,38 64,46;b64,40 64,52","40,24|40,32 40,66;40,66 66,64 74,80;40,38 34,54 46,46;b46,40 46,52"],
+cu:["50,14|50,22 50,56;50,56 50,94;50,26 52,42 52,58;b46,58 58,58","50,14|50,22 50,56;50,56 50,94;50,26 54,42 60,28;b54,28 66,28"],
+lr:["50,12|50,20 50,52;46,52 44,94;54,52 56,94;44,24 38,50;56,24 62,50","50,12|50,20 50,52;46,52 44,94;54,52 56,94;44,24 20,28;56,24 80,28"],
+tr:["50,14|50,22 50,56;50,56 50,94;50,26 54,38 68,34;f68,4 68,34","50,14|50,22 50,56;50,56 50,94;50,26 54,40 56,58;f68,4 56,58"],
+oe:["50,14|50,22 50,56;50,56 50,94;50,26 52,10 40,20;b36,20 46,20","50,14|50,22 50,56;50,56 50,94;50,26 52,10 52,0;b46,0 58,0"],
+hd:["50,14|50,22 50,54;50,54 50,94;50,26 52,54;b44,54 60,54","72,42|64,44 30,52;30,52 34,72 32,94;64,44 62,72;b54,72 70,72"],
+lg:["50,14|50,22 50,56;50,56 50,94;50,26 50,50","50,20|50,28 50,62;50,62 72,66 72,94;50,62 38,84 22,92;50,32 50,56"],
+le:["32,28|34,36 36,62;36,62 64,64 64,88;f30,40 30,70","32,28|34,36 36,62;36,62 64,64 90,64;f30,40 30,70"],
+lc:["32,28|34,36 36,62;36,62 64,64 90,64;f30,40 30,70","32,28|34,36 36,62;36,62 64,64 64,88;f30,40 30,70"],
+cf:["50,14|50,22 50,56;50,56 50,94;46,94 56,94","50,8|50,16 50,50;50,50 50,88 58,94"],
+pl:["12,62|20,66 74,80;20,66 20,88 30,88","12,60|20,64 74,78;20,64 20,86 30,86"],
+hk:["50,20|50,28 50,56;50,56 50,90;50,28 44,4;50,28 56,4;b36,4 64,4","50,20|50,28 50,56;50,56 70,56 70,78;50,28 44,4;50,28 56,4;b36,4 64,4"],
+dp:["50,12|50,20 50,50;50,24 50,44;50,50 44,70 36,84;b40,44 60,44","50,26|50,34 50,62;50,38 38,48 50,56;50,62 46,80 38,92;b40,56 60,56"],
+cb:["50,12|50,20 50,54;46,54 44,94;54,54 56,94;44,24 14,32;56,24 86,32","50,12|50,20 50,54;46,54 44,94;54,54 56,94;44,24 48,50;56,24 52,50"],
+fp:["50,14|50,22 50,56;50,56 50,94;50,26 76,30","50,14|50,22 50,56;50,56 50,94;50,26 64,20 52,14"]};
+var S=[
+[["lpress|3×12|90","cpm|3×12|90","scr|3×12|90","msp|2×12|90","pl|3×20–30 ث|60"],
+["gsq|3×10|90","lpd|3×12|90","idp|3×12|90","rdl|3×10|90","tpd|2×15|60","dcu|2×12|60"],
+["lex|2×15|60","lcu|3×12|75","dbp|3×10|90","odr|3×10 لكل ذراع|75","lr|2×15|60","db|3×10 لكل جهة|45","wk|10 دقائق|0"]],
+[["bb|4×8|150","brw|4×8–10|120","sdp|3×10|90","lpd|3×10|90","ezc|3×12|60","tpd|3×12|60"],
+["sqb|4×8|170","rdl|3×10|120","lpress|3×12|90","lcu|3×12|75","calf|4×15|60","pl|3×40 ث|60"],
+["idp|4×10|120","scr|4×10|90","lr|4×15|60","fpl|3×15|60","hcu|3×12|60","oex|3×12|60","lung|3×10 لكل رجل|75"]],
+[["bb|4×6–8|170","idp|3×8–10|120","sdp|3×8–10|120","lr|4×12–15|60","cfl|3×12–15|75","tpd|3×10–12|60","oex|3×12|60"],
+["dl|3×5|180","pu|4×8–10|120","brw|4×8|120","scr|3×10–12|90","fpl|3×15|60","bcu|3×10|60","icu|3×12|60"],
+["sqb|4×6–8|180","rdl|3×8–10|120","lpress|3×10–12|120","lex|3×12–15|60","lcu|3×10–12|75","calf|4×12–15|60","scalf|3×15|60","hkr|3×12|60"]],
+[["bb|5×5 + 1×10 خفيفة|180","idp|3×8 + تنازل|120","ohp|4×6–8|120","lr|4×15 + تنازل|60","dips|3×قبل الفشل بتكرارين|120","cfl|3×12 + راحة واستمرار|75","skc|3×10|90","tpd|3×12 + تنازل|60"],
+["dl|4×4|210","wpu|4×6–8|150","tbr|4×8|120","odr|3×10|90","sap|3×12|60","rdf|3×15|60","prc|3×10|75","hcu|3×12 + تنازل|60"],
+["sqb|5×5|210","fsq|3×8|120","rdl|3×8|120","lpress|3×12 + راحة واستمرار|120","lcu|4×10 إيقاع 3-1-1|75","lex|3×15 + تنازل|60","calf|5×12|60","abw|3×10|60"]]];
+var PN=["التأهيل","بناء الأساس","المتوسط","المتقدم"];
+var PI=["جسم كامل بأجهزة وأوزان خفيفة. الشدة RPE 6–7 فقط، بدون الوصول للفشل.","تقسيم علوي وسفلي بأوزان حرة. الشدة RPE 7–8 مع تكرار أو اثنين احتياطيين.","دفع / سحب / أرجل بحجم أعلى. الشدة RPE 8. ارفع الوزن عند إنجاز أعلى تكرارات النطاق في كل المجموعات.","أعلى شدة. تقنيات: تنازل (خفّض الوزن 20–25% وأكمل)، راحة واستمرار (15 ث ثم 3–5 تكرارات). RPE 8.5–9.5."];
+var DT=[["جسم كامل A","جسم كامل B","جسم كامل C"],["علوي A","سفلي","علوي B + طعنات"],["دفع","سحب","أرجل وبطن"],["دفع متقدم","سحب متقدم","أرجل متقدم"]];
+var DL=[4,12,20,24],OFF=[0,2,4];
+function ph(w){return w<=4?0:w<=12?1:w<=20?2:3}
+function dt(w,d,o){var x=new Date(2026,11,12+7*(w-1)+OFF[d]);return x.toLocaleDateString("ar-u-nu-latn",o)}
+function ld(){try{return JSON.parse(localStorage.getItem("fz")||"{}")}catch(e){return{}}}
+var st=ld();
+function sv(){try{localStorage.setItem("fz",JSON.stringify(st))}catch(e){}}
+var td=Math.floor((new Date()-new Date(2026,11,12))/6048e5)+1;
+var W=Math.min(24,Math.max(1,td)),D=0;
+function fig(p){if(!p)return"";return"<div class='f'>"+Q[p].map(function(s){var a=s.split("|"),h=a[0].split(",");return"<svg viewBox='0 0 100 100' aria-hidden='true'><line x1='4' y1='95' x2='96' y2='95' class='g'/>"+a[1].split(";").map(function(x){var c=x[0]=="b"?"b":x[0]=="f"?"f2":"l";return"<polyline class='"+c+"' points='"+(c=="l"?x:x.slice(1))+"'/>"}).join("")+"<circle class='l h' cx='"+h[0]+"' cy='"+h[1]+"' r='6'/></svg>"}).join("")+"</div>"}
+function rs(r){r=+r;return r?(r>=120?+(r/60).toFixed(1)+" د":r+" ث"):"—"}
+function R(){
+var p=ph(W),dl=DL.indexOf(W)>-1;
+document.getElementById("wk").innerHTML=[].concat(Array.apply(null,Array(24))).map(function(_,i){var w=i+1;return"<button class='chip"+(w==W?" on":"")+"' data-w='"+w+"'>أسبوع "+w+"<small>"+(DL.indexOf(w)>-1?"تخفيف":PN[ph(w)])+"</small></button>"}).join("");
+document.getElementById("info").innerHTML="<b>المرحلة "+(p+1)+": "+PN[p]+"</b><br>"+PI[p]+(dl?"<br><span class='dl'>أسبوع تخفيف: مجموعتان فقط لكل تمرين بنفس الأوزان.</span>":"");
+document.getElementById("dy").innerHTML=[0,1,2].map(function(d){return"<button class='chip"+(d==D?" on":"")+"' data-d='"+d+"'>"+dt(W,d,{weekday:"long"})+"<small>"+dt(W,d,{day:"numeric",month:"long"})+" · "+DT[p][d]+"</small></button>"}).join("");
+var ex=S[p][D],n=0;
+document.getElementById("ls").innerHTML=ex.map(function(r,i){var a=r.split("|"),e=E[a[0]],k=W+"-"+D+"-"+i,on=st[k],s=a[1];if(dl)s=s.replace(/^\d+/,"2").split("+")[0];if(on)n++;
+return"<li class='c"+(on?" on":"")+"'>"+fig(e[1])+"<div class='t'><b>"+e[0]+"</b><span class='s'>"+s+"</span>"+(+a[2]?"<span class='m'>راحة "+rs(a[2])+"</span>":"")+"<p>"+(e[1]?C[e[1]]:"بوتيرة تسمح لك بالحديث.")+"</p></div><button class='ck' data-k='"+k+"' aria-label='تم'>✓</button></li>"}).join("");
+document.getElementById("pb").style.width=(100*n/ex.length)+"%"}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.w){W=+b.dataset.w;D=0}else if(b.dataset.d){D=+b.dataset.d}else if(b.dataset.k){if(st[b.dataset.k])delete st[b.dataset.k];else st[b.dataset.k]=1;sv()}else return;
+var sc=document.getElementById("wk").scrollLeft;R()});
+R();
+</script>
+</body>
+</html>
